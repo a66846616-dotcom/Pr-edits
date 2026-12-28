@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PR EDITS Studio — Your Vision, Our Editing.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Syne (Display) & Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Syne', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#050505',
+                        charcoal: '#111111',
+                        charcoalLight: '#18181b',
+                        accentPurple: '#8B5CF6',
+                        accentViolet: '#A855F7',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 8s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050505;
+            color: #FFFFFF;
+            overflow-x: hidden;
+        }
+
+        /* Subtle grain overlay for cinematic texture */
+        .bg-grain {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        /* Purple ambient glows */
+        .glow-purple {
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.18) 0%, rgba(168, 85, 247, 0.05) 45%, rgba(5, 5, 5, 0) 70%);
+        }
+
+        .glow-purple-subtle {
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.12) 0%, rgba(5, 5, 5, 0) 65%);
+        }
+
+        /* Glassmorphism navbar */
+        .glass-nav {
+            background: rgba(5, 5, 5, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8B5CF6;
+        }
+
+        /* Portfolio card image zoom */
+        .portfolio-card:hover .portfolio-thumb {
+            transform: scale(1.06);
+        }
+        .portfolio-card:hover .play-overlay {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Modal backdrop */
+        .modal-backdrop {
+            background: rgba(5, 5, 5, 0.88);
+            backdrop-filter: blur(12px);
+        }
+
+        /* Stylish gradient button shine */
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-accentPurple selection:text-white">
+
+    <!-- Navigation Bar -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 glass-nav">
+        <div class="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#home" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-charcoal border border-white/10 flex items-center justify-center group-hover:border-accentPurple/60 transition-colors duration-300 shadow-lg shadow-black/50">
+                    <!-- Custom Geometric PR SVG Monogram -->
+                    <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6 26V6H14.5C18.09 6 20.5 8.15 20.5 11.5C20.5 14.85 18.09 17 14.5 17H10.5" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M16 17L26 26" stroke="#A855F7" stroke-width="2.6" stroke-linecap="round"/>
+                        <path d="M19 6H23C25.5 6 27 7.5 27 10C27 12.2 25.6 13.7 23.3 13.9" stroke="#8B5CF6" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+                        <circle cx="10.5" cy="11.5" r="1.5" fill="#A855F7"/>
+                    </svg>
+                </div>
+                <div class="flex flex-col leading-none">
+                    <span class="font-display font-bold text-lg tracking-wider text-white">PR EDITS</span>
+                    <span class="text-[10px] tracking-[0.28em] text-zinc-400 uppercase font-medium">Studio</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-300">
+                <a href="#services" class="hover:text-white transition-colors">Services</a>
+                <a href="#portfolio" class="hover:text-white transition-colors">Portfolio</a>
+                <a href="#about" class="hover:text-white transition-colors">About</a>
+                <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+            </nav>
+
+            <!-- Desktop CTA & Instagram -->
+            <div class="hidden md:flex items-center gap-4">
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-zinc-300 hover:text-white hover:border-accentPurple/60 hover:bg-accentPurple/10 transition-all duration-300">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                </a>
+                <a href="#contact" class="btn-primary px-5 py-2.5 rounded-full bg-white text-black text-sm font-semibold hover:bg-accentPurple hover:text-white transition-all duration-300 shadow-lg shadow-white/5 hover:shadow-accentPurple/30">
+                    Start a Project
+                </a>
+            </div>
+
+            <!-- Mobile Hamburger Button -->
+            <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden w-11 h-11 rounded-xl border border-white/10 flex flex-col items-center justify-center gap-1.5 text-white hover:border-accentPurple/60 transition-colors">
+                <span class="w-5 h-0.5 bg-white transition-all duration-300" id="bar1"></span>
+                <span class="w-5 h-0.5 bg-white transition-all duration-300" id="bar2"></span>
+                <span class="w-3.5 h-0.5 bg-accentViolet self-end mr-3 transition-all duration-300" id="bar3"></span>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-obsidian/95 backdrop-blur-xl px-6 py-6">
+            <nav class="flex flex-col gap-5 text-base font-medium text-zinc-200">
+                <a href="#services" class="mobile-link hover:text-accentViolet transition-colors">Services</a>
+                <a href="#portfolio" class="mobile-link hover:text-accentViolet transition-colors">Portfolio</a>
+                <a href="#about" class="mobile-link hover:text-accentViolet transition-colors">About Us</a>
+                <a href="#contact" class="mobile-link hover:text-accentViolet transition-colors">Contact Us</a>
+                <div class="pt-4 border-t border-white/10 flex items-center gap-3">
+                    <a href="#contact" class="mobile-link flex-1 text-center py-3 rounded-full bg-accentPurple text-white font-semibold shadow-lg shadow-accentPurple/25">
+                        Start a Project
+                    </a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-full border border-white/15 flex items-center justify-center text-white">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- 1. HERO SECTION -->
+        <section id="home" class="relative min-h-screen flex items-center justify-center pt-20 px-6 md:px-10 bg-grain overflow-hidden">
+            <!-- Ambient Purple Glows -->
+            <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70vw] h-[70vw] max-w-[800px] max-h-[800px] rounded-full glow-purple pointer-events-none animate-pulse-slow"></div>
+            <div class="absolute -bottom-32 -right-32 w-[450px] h-[450px] rounded-full glow-purple-subtle pointer-events-none"></div>
+            
+            <!-- Subtle Cinematic Grid Lines -->
+            <div class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none"></div>
+
+            <div class="relative z-10 max-w-5xl mx-auto text-center flex flex-col items-center">
+                <!-- Studio Badge -->
+                <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-charcoal/80 border border-white/10 backdrop-blur-md mb-8 shadow-xl reveal active">
+                    <span class="w-2 h-2 rounded-full bg-accentViolet animate-ping"></span>
+                    <span class="w-2 h-2 rounded-full bg-accentViolet -ml-4"></span>
+                    <span class="text-xs md:text-sm font-medium tracking-widest uppercase text-zinc-300">PR EDITS Studio • World-Class Post-Production</span>
+                </div>
+
+                <!-- Main Headline -->
+                <h1 class="font-display font-extrabold text-5xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight leading-[1.03] text-white mb-6 reveal active" style="transition-delay: 100ms;">
+                    Your Vision,<br>
+                    <span class="bg-gradient-to-r from-white via-zinc-200 to-accentViolet bg-clip-text text-transparent">Our Editing.</span>
+                </h1>
+
+                <!-- Subheadline -->
+                <p class="max-w-2xl text-base sm:text-lg md:text-xl text-zinc-400 font-light leading-relaxed mb-10 reveal active" style="transition-delay: 200ms;">
+                    We transform raw footage into high-retention, cinema-grade visual stories for ambitious creators, global brands, and visionary filmmakers.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto reveal active" style="transition-delay: 300ms;">
+                    <a href="#portfolio" class="btn-primary w-full sm:w-auto px-8 py-4 rounded-full bg-white text-black font-semibold text-sm md:text-base hover:bg-accentPurple hover:text-white transition-all duration-300 shadow-xl shadow-white/5 hover:shadow-accentPurple/35 flex items-center justify-center gap-2">
+                        View Portfolio
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </a>
+                    <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-full bg-charcoal border border-white/15 text-white font-semibold text-sm md:text-base hover:border-accentPurple hover:bg-accentPurple/10 transition-all duration-300 flex items-center justify-center gap-2">
+                        Start a Project
+                    </a>
+                </div>
+
+                <!-- Minimal Timeline Indicator -->
+                <div class="mt-20 w-full max-w-2xl reveal active" style="transition-delay: 400ms;">
+                    <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500 uppercase tracking-widest mb-2 px-1">
+                        <span>00:00:00:00</span>
+                        <span class="text-accentViolet">4K RAW • 60FPS • Dolby</span>
+                        <span>00:02:45:18</span>
+                    </div>
+                    <div class="h-10 rounded-xl bg-charcoal/80 border border-white/10 p-1.5 flex items-center gap-1 overflow-hidden backdrop-blur-sm">
+                        <div class="h-full w-1/4 rounded-md bg-white/10 border border-white/10"></div>
+                        <div class="h-full w-1/6 rounded-md bg-accentPurple/30 border border-accentPurple/50"></div>
+                        <div class="h-full w-1/3 rounded-md bg-white/5 border border-white/10"></div>
+                        <div class="h-full w-1/4 rounded-md bg-gradient-to-r from-accentPurple/40 to-accentViolet/20 border border-accentViolet/40"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SERVICES SECTION -->
+        <section id="services" class="py-24 md:py-32 px-6 md:px-10 relative">
+            <div class="max-w-7xl mx-auto">
+                <!-- Section Header -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 reveal">
+                    <div>
+                        <span class="text-accentViolet text-xs font-semibold uppercase tracking-[0.25em] block mb-3">Our Expertise</span>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-white tracking-tight">
+                            Precision Editing<br>Services.
+                        </h2>
+                    </div>
+                    <p class="text-zinc-400 max-w-md text-sm md:text-base leading-relaxed">
+                        From frame-accurate pacing to bespoke color science and immersive soundscapes, we craft edits built to captivate and convert.
+                    </p>
+                </div>
+
+                <!-- Services Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Service Card 1 -->
+                    <div class="group p-8 rounded-2xl bg-charcoal border border-white/5 hover:border-accentPurple/50 transition-all duration-300 hover:-translate-y-1.5 reveal">
+                        <div class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white group-hover:bg-accentPurple group-hover:border-accentPurple transition-all duration-300 mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Cinematic Video Editing</h3>
+                        <p class="text-zinc-400 text-sm leading-relaxed">
+                            Narrative-driven cuts, dramatic pacing, and seamless transitions engineered for films, documentaries, and hero brand stories.
+                        </p>
+                    </div>
+
+                    <!-- Service Card 2 -->
+                    <div class="group p-8 rounded-2xl bg-charcoal border border-white/5 hover:border-accentPurple/50 transition-all duration-300 hover:-translate-y-1.5 reveal" style="transition-delay: 80ms;">
+                        <div class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white group-hover:bg-accentPurple group-hover:border-accentPurple transition-all duration-300 mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Reels & Short-Form</h3>
+                        <p class="text-zinc-400 text-sm leading-relaxed">
+                            Scroll-stopping vertical edits for Instagram Reels, TikTok, and YouTube Shorts with dynamic captions and viral retention hooks.
+                        </p>
+                    </div>
+
+                    <!-- Service Card 3 -->
+                    <div class="group p-8 rounded-2xl bg-charcoal border border-white/5 hover:border-accentPurple/50 transition-all duration-300 hover:-translate-y-1.5 reveal" style="transition-delay: 160ms;">
+                        <div class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white group-hover:bg-accentPurple group-hover:border-accentPurple transition-all duration-300 mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">YouTube Long-Form</h3>
+                        <p class="text-zinc-400 text-sm leading-relaxed">
+                            High-retention storytelling, B-roll layering, custom motion callouts, and audio mastering that keep viewers watching to the end.
+                        </p>
+                    </div>
+
+                    <!-- Service Card 4 -->
+                    <div class="group p-8 rounded-2xl bg-charcoal border border-white/5 hover:border-accentPurple/50 transition-all duration-300 hover:-translate-y-1.5 reveal">
+                        <div class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white group-hover:bg-accentPurple group-hover:border-accentPurple transition-all duration-300 mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Color Grading & Sound</h3>
+                        <p class="text-zinc-400 text-sm leading-relaxed">
+                            Film-emulated DaVinci Resolve color grading paired with rich foley, risers, atmospheric beds, and crisp vocal mixing.
+                        </p>
+                    </div>
+
+                    <!-- Service Card 5 -->
+                    <div class="group p-8 rounded-2xl bg-charcoal border border-white/5 hover:border-accentPurple/50 transition-all duration-300 hover:-translate-y-1.5 reveal" style="transition-delay: 80ms;">
+                        <div class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white group-hover:bg-accentPurple group-hover:border-accentPurple transition-all duration-300 mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Motion Graphics & VFX</h3>
+                        <p class="text-zinc-400 text-sm leading-relaxed">
+                            Sleek kinetic typography, 3D camera tracking, speed-ramps, logo reveals, and seamless compositing that elevate your brand.
+                        </p>
+                    </div>
+
+                    <!-- Service Card 6 -->
+                    <div class="group p-8 rounded-2xl bg-charcoal border border-white/5 hover:border-accentPurple/50 transition-all duration-300 hover:-translate-y-1.5 reveal" style="transition-delay: 160ms;">
+                        <div class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white group-hover:bg-accentPurple group-hover:border-accentPurple transition-all duration-300 mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Brand Commercials</h3>
+                        <p class="text-zinc-400 text-sm leading-relaxed">
+                            High-impact product launches and performance ad creatives tailored for luxury aesthetics and maximum return on ad spend.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. PORTFOLIO SECTION -->
+        <section id="portfolio" class="py-24 md:py-32 px-6 md:px-10 bg-zinc-950/60 border-y border-white/5 relative">
+            <div class="max-w-7xl mx-auto">
+                <!-- Header & Filters -->
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-8 reveal">
+                    <div>
+                        <span class="text-accentViolet text-xs font-semibold uppercase tracking-[0.25em] block mb-3">Selected Work</span>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-white tracking-tight">
+                            Featured Edits.
+                        </h2>
+                    </div>
+
+                    <!-- Filter Buttons -->
+                    <div class="flex flex-wrap gap-2" id="portfolio-filters">
+                        <button data-filter="all" class="filter-btn active px-5 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-black transition-all duration-300">All</button>
+                        <button data-filter="commercials" class="filter-btn px-5 py-2 rounded-full text-xs sm:text-sm font-medium bg-charcoal border border-white/10 text-zinc-300 hover:border-accentPurple/50 hover:text-white transition-all duration-300">Commercials</button>
+                        <button data-filter="reels" class="filter-btn px-5 py-2 rounded-full text-xs sm:text-sm font-medium bg-charcoal border border-white/10 text-zinc-300 hover:border-accentPurple/50 hover:text-white transition-all duration-300">Reels/Shorts</button>
+                        <button data-filter="youtube" class="filter-btn px-5 py-2 rounded-full text-xs sm:text-sm font-medium bg-charcoal border border-white/10 text-zinc-300 hover:border-accentPurple/50 hover:text-white transition-all duration-300">YouTube</button>
+                        <button data-filter="music" class="filter-btn px-5 py-2 rounded-full text-xs sm:text-sm font-medium bg-charcoal border border-white/10 text-zinc-300 hover:border-accentPurple/50 hover:text-white transition-all duration-300">Music Videos</button>
+                    </div>
+                </div>
+
+                <!-- Portfolio Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="portfolio-grid">
+                    
+                    <!-- Project 1 -->
+                    <article class="portfolio-card group relative rounded-2xl overflow-hidden bg-charcoal border border-white/10 cursor-pointer reveal" data-category="commercials" onclick="openModal('Noir Luxury Watch Campaign', 'Commercials', '01:15', 'High-contrast macro commercial featuring speed-ramping, sleek sound design, and moody monochrome color grading with subtle violet speculars.', 'from-zinc-900 via-zinc-800 to-purple-950')">
+                        <div class="relative aspect-video overflow-hidden">
+                            <div class="portfolio-thumb w-full h-full bg-gradient-to-br from-zinc-900 via-black to-purple-950/80 transition-transform duration-700 ease-out flex items-center justify-center">
+                                <span class="font-display font-bold text-3xl text-white/10 tracking-widest uppercase">NOIR</span>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                            <!-- Duration Badge -->
+                            <span class="absolute top-4 right-4 px-2.5 py-1 rounded-md bg-black/70 backdrop-blur-md border border-white/10 text-[11px] font-mono text-zinc-200">01:15</span>
+                            <!-- Play Button Overlay -->
+                            <div class="play-overlay absolute inset-0 flex items-center justify-center opacity-0 scale-90 transition-all duration-300">
+                                <div class="w-16 h-16 rounded-full bg-accentPurple/90 text-white flex items-center justify-center shadow-2xl shadow-accentPurple/50 backdrop-blur-sm">
+                                    <svg class="w-6 h-6 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-[11px] uppercase tracking-widest text-accentViolet font-semibold">Commercials</span>
+                            <h3 class="font-display font-bold text-lg text-white mt-1.5 group-hover:text-accentViolet transition-colors">Noir Luxury Watch Campaign</h3>
+                        </div>
+                    </article>
+
+                    <!-- Project 2 -->
+                    <article class="portfolio-card group relative rounded-2xl overflow-hidden bg-charcoal border border-white/10 cursor-pointer reveal" data-category="reels" onclick="openModal('Apex Fitness Viral Series', 'Reels / Shorts', '00:42', 'A 10-part vertical reel series engineered for maximum hook retention using rhythmic jump cuts, kinetic captions, and punchy risers.', 'from-purple-950 via-zinc-900 to-black')">
+                        <div class="relative aspect-video overflow-hidden">
+                            <div class="portfolio-thumb w-full h-full bg-gradient-to-br from-purple-950/70 via-zinc-900 to-black transition-transform duration-700 ease-out flex items-center justify-center">
+                                <span class="font-display font-bold text-3xl text-white/10 tracking-widest uppercase">APEX</span>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                            <span class="absolute top-4 right-4 px-2.5 py-1 rounded-md bg-black/70 backdrop-blur-md border border-white/10 text-[11px] font-mono text-zinc-200">00:42</span>
+                            <div class="play-overlay absolute inset-0 flex items-center justify-center opacity-0 scale-90 transition-all duration-300">
+                                <div class="w-16 h-16 rounded-full bg-accentPurple/90 text-white flex items-center justify-center shadow-2xl shadow-accentPurple/50 backdrop-blur-sm">
+                                    <svg class="w-6 h-6 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-[11px] uppercase tracking-widest text-accentViolet font-semibold">Reels / Shorts</span>
+                            <h3 class="font-display font-bold text-lg text-white mt-1.5 group-hover:text-accentViolet transition-colors">Apex Fitness Viral Series</h3>
+                        </div>
+                    </article>
+
+                    <!-- Project 3 -->
+                    <article class="portfolio-card group relative rounded-2xl overflow-hidden bg-charcoal border border-white/10 cursor-pointer reveal" data-category="youtube" onclick="openModal('Building a $1M Studio Setup', 'YouTube', '14:28', 'Long-form creator documentary with custom animated lower-thirds, seamless B-roll storytelling, and crisp broadcast-standard audio mixing.', 'from-zinc-800 via-black to-zinc-900')">
+                        <div class="relative aspect-video overflow-hidden">
+                            <div class="portfolio-thumb w-full h-full bg-gradient-to-br from-zinc-800 via-zinc-950 to-purple-900/40 transition-transform duration-700 ease-out flex items-center justify-center">
+                                <span class="font-display font-bold text-3xl text-white/10 tracking-widest uppercase">STUDIO</span>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                            <span class="absolute top-4 right-4 px-2.5 py-1 rounded-md bg-black/70 backdrop-blur-md border border-white/10 text-[11px] font-mono text-zinc-200">14:28</span>
+                            <div class="play-overlay absolute inset-0 flex items-center justify-center opacity-0 scale-90 transition-all duration-300">
+                                <div class="w-16 h-16 rounded-full bg-accentPurple/90 text-white flex items-center justify-center shadow-2xl shadow-accentPurple/50 backdrop-blur-sm">
+                                    <svg class="w-6 h-6 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-[11px] uppercase tracking-widest text-accentViolet font-semibold">YouTube</span>
+                            <h3 class="font-display font-bold text-lg text-white mt-1.5 group-hover:text-accentViolet transition-colors">Building a $1M Studio Setup</h3>
+                        </div>
+                    </article>
+
+                    <!-- Project 4 -->
+                    <article class="portfolio-card group relative rounded-2xl overflow-hidden bg-charcoal border border-white/10 cursor-pointer reveal" data-category="music" onclick="openModal('Midnight Echo — Official Video', 'Music Videos', '03:36', 'Beat-synced visual edit featuring glitch compositing, optical flow slow-motion, and vibrant neon-purple halation grading.', 'from-indigo-950 via-black to-purple-950')">
+                        <div class="relative aspect-video overflow-hidden">
+                            <div class="portfolio-thumb w-full h-full bg-gradient-to-br from-indigo-950/60 via-black to-purple-900/70 transition-transform duration-700 ease-out flex items-center justify-center">
+                                <span class="font-display font-bold text-3xl text-white/10 tracking-widest uppercase">ECHO</span>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                            <span class="absolute top-4 right-4 px-2.5 py-1 rounded-md bg-black/70 backdrop-blur-md border border-white/10 text-[11px] font-mono text-zinc-200">03:36</span>
+                            <div class="play-overlay absolute inset-0 flex items-center justify-center opacity-0 scale-90 transition-all duration-300">
+                                <div class="w-16 h-16 rounded-full bg-accentPurple/90 text-white flex items-center justify-center shadow-2xl shadow-accentPurple/50 backdrop-blur-sm">
+                                    <svg class="w-6 h-6 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-[11px] uppercase tracking-widest text-accentViolet font-semibold">Music Videos</span>
+                            <h3 class="font-display font-bold text-lg text-white mt-1.5 group-hover:text-accentViolet transition-colors">Midnight Echo — Official Video</h3>
+                        </div>
+                    </article>
+
+                    <!-- Project 5 -->
+                    <article class="portfolio-card group relative rounded-2xl overflow-hidden bg-charcoal border border-white/10 cursor-pointer reveal" data-category="commercials" onclick="openModal('Veloce EV Launch Film', 'Commercials', '01:50', 'Sleek automotive reveal film combining drone footage, turbine sound design, and dramatic high-contrast monochrome grading.', 'from-zinc-900 via-purple-950/40 to-black')">
+                        <div class="relative aspect-video overflow-hidden">
+                            <div class="portfolio-thumb w-full h-full bg-gradient-to-br from-zinc-900 via-purple-950/50 to-black transition-transform duration-700 ease-out flex items-center justify-center">
+                                <span class="font-display font-bold text-3xl text-white/10 tracking-widest uppercase">VELOCE</span>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                            <span class="absolute top-4 right-4 px-2.5 py-1 rounded-md bg-black/70 backdrop-blur-md border border-white/10 text-[11px] font-mono text-zinc-200">01:50</span>
+                            <div class="play-overlay absolute inset-0 flex items-center justify-center opacity-0 scale-90 transition-all duration-300">
+                                <div class="w-16 h-16 rounded-full bg-accentPurple/90 text-white flex items-center justify-center shadow-2xl shadow-accentPurple/50 backdrop-blur-sm">
+                                    <svg class="w-6 h-6 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-[11px] uppercase tracking-widest text-accentViolet font-semibold">Commercials</span>
+                            <h3 class="font-display font-bold text-lg text-white mt-1.5 group-hover:text-accentViolet transition-colors">Veloce EV Launch Film</h3>
+                        </div>
+                    </article>
+
+                    <!-- Project 6 -->
+                    <article class="portfolio-card group relative rounded-2xl overflow-hidden bg-charcoal border border-white/10 cursor-pointer reveal" data-category="reels" onclick="openModal('Tokyo Streetwear Drop Reel', 'Reels / Shorts', '00:34', 'Fast-paced fashion teaser with custom film burns, match cuts, and rhythmic bass-hit transitions built for Instagram engagement.', 'from-black via-zinc-900 to-purple-900')">
+                        <div class="relative aspect-video overflow-hidden">
+                            <div class="portfolio-thumb w-full h-full bg-gradient-to-br from-black via-zinc-900 to-purple-950/80 transition-transform duration-700 ease-out flex items-center justify-center">
+                                <span class="font-display font-bold text-3xl text-white/10 tracking-widest uppercase">TOKYO</span>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                            <span class="absolute top-4 right-4 px-2.5 py-1 rounded-md bg-black/70 backdrop-blur-md border border-white/10 text-[11px] font-mono text-zinc-200">00:34</span>
+                            <div class="play-overlay absolute inset-0 flex items-center justify-center opacity-0 scale-90 transition-all duration-300">
+                                <div class="w-16 h-16 rounded-full bg-accentPurple/90 text-white flex items-center justify-center shadow-2xl shadow-accentPurple/50 backdrop-blur-sm">
+                                    <svg class="w-6 h-6 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-[11px] uppercase tracking-widest text-accentViolet font-semibold">Reels / Shorts</span>
+                            <h3 class="font-display font-bold text-lg text-white mt-1.5 group-hover:text-accentViolet transition-colors">Tokyo Streetwear Drop Reel</h3>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ABOUT US SECTION -->
+        <section id="about" class="py-24 md:py-32 px-6 md:px-10 relative overflow-hidden">
+            <div class="absolute top-1/2 left-0 -translate-y-1/2 w-[500px] h-[500px] rounded-full glow-purple-subtle pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                <!-- Left Visual Card -->
+                <div class="lg:col-span-5 reveal">
+                    <div class="relative p-1 rounded-3xl bg-gradient-to-br from-accentPurple/40 via-white/10 to-transparent">
+                        <div class="rounded-[22px] bg-charcoal p-8 md:p-10 relative overflow-hidden">
+                            <div class="w-14 h-14 rounded-2xl bg-accentPurple/15 border border-accentPurple/40 flex items-center justify-center mb-8">
+                                <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+                                    <path d="M6 26V6H14.5C18.09 6 20.5 8.15 20.5 11.5C20.5 14.85 18.09 17 14.5 17H10.5" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M16 17L26 26" stroke="#A855F7" stroke-width="2.6" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <blockquote class="font-display font-bold text-2xl md:text-3xl text-white leading-snug mb-6">
+                                “Editing is the final rewrite—where good footage becomes an unforgettable experience.”
+                            </blockquote>
+                            <p class="text-sm text-zinc-400 font-medium tracking-wide uppercase">
+                                — PR EDITS Studio Creative Direction
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Story & Metrics -->
+                <div class="lg:col-span-7 reveal" style="transition-delay: 120ms;">
+                    <span class="text-accentViolet text-xs font-semibold uppercase tracking-[0.25em] block mb-3">About PR EDITS Studio</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-white tracking-tight mb-6">
+                        Crafted with Obsessive Precision.
+                    </h2>
+                    <p class="text-zinc-400 text-base md:text-lg leading-relaxed mb-6">
+                        PR EDITS Studio was founded on a simple belief: great stories deserve world-class post-production. We blend cinematic rhythm, psychological pacing, and refined visual design to help creators and brands command attention in a crowded digital world.
+                    </p>
+                    <p class="text-zinc-400 text-sm md:text-base leading-relaxed mb-10">
+                        Every frame, color grade, and sound cue is purposefully placed to embody our promise: <span class="text-white font-medium">Your Vision, Our Editing.</span>
+                    </p>
+
+                    <!-- Studio Metrics -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                        <div class="p-5 rounded-2xl bg-charcoal border border-white/5">
+                            <div class="font-display font-bold text-2xl sm:text-3xl text-white mb-1">450<span class="text-accentViolet">+</span></div>
+                            <div class="text-xs text-zinc-400">Projects Delivered</div>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-charcoal border border-white/5">
+                            <div class="font-display font-bold text-2xl sm:text-3xl text-white mb-1">99<span class="text-accentViolet">%</span></div>
+                            <div class="text-xs text-zinc-400">Client Satisfaction</div>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-charcoal border border-white/5">
+                            <div class="font-display font-bold text-2xl sm:text-3xl text-white mb-1">48<span class="text-accentViolet">h</span></div>
+                            <div class="text-xs text-zinc-400">Avg. Turnaround</div>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-charcoal border border-white/5">
+                            <div class="font-display font-bold text-2xl sm:text-3xl text-white mb-1">18<span class="text-accentViolet">+</span></div>
+                            <div class="text-xs text-zinc-400">Countries Served</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. CONTACT US SECTION -->
+        <section id="contact" class="py-24 md:py-32 px-6 md:px-10 bg-zinc-950/60 border-t border-white/5 relative">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+                    
+                    <!-- Contact Info Column -->
+                    <div class="lg:col-span-5 reveal">
+                        <span class="text-accentViolet text-xs font-semibold uppercase tracking-[0.25em] block mb-3">Get In Touch</span>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-white tracking-tight mb-6">
+                            Let’s Edit Something Iconic.
+                        </h2>
+                        <p class="text-zinc-400 text-sm md:text-base leading-relaxed mb-8">
+                            Ready to elevate your content? Share your project details and our team will get back to you within 24 hours with a tailored plan.
+                        </p>
+
+                        <!-- Prominent Instagram Card -->
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between p-5 rounded-2xl bg-charcoal border border-white/10 hover:border-accentPurple/60 transition-all duration-300 mb-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-600 to-fuchsia-500 flex items-center justify-center text-white shadow-lg shadow-purple-500/20">
+                                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="text-white font-semibold text-sm">Follow on Instagram</div>
+                                    <div class="text-zinc-400 text-xs">@preditsstudio</div>
+                                </div>
+                            </div>
+                            <svg class="w-5 h-5 text-zinc-500 group-hover:text-accentViolet group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                            </svg>
+                        </a>
+
+                        <!-- Direct Email -->
+                        <div class="flex items-center gap-4 p-4 rounded-2xl bg-charcoal/50 border border-white/5">
+                            <div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-accentViolet">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="text-xs text-zinc-500 uppercase tracking-wider">Direct Email</div>
+                                <div class="text-sm text-white font-medium">hello@preditsstudio.com</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Inquiry Form Column -->
+                    <div class="lg:col-span-7 reveal" style="transition-delay: 120ms;">
+                        <form id="contact-form" class="p-8 md:p-10 rounded-3xl bg-charcoal border border-white/10 shadow-2xl">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label for="name" class="block text-xs font-medium text-zinc-400 uppercase tracking-wider mb-2">Your Name</label>
+                                    <input type="text" id="name" required placeholder="Alex Morgan" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/10 text-white text-sm placeholder-zinc-600 focus:outline-none focus:border-accentPurple transition-colors">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-xs font-medium text-zinc-400 uppercase tracking-wider mb-2">Email Address</label>
+                                    <input type="email" id="email" required placeholder="alex@brand.com" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/10 text-white text-sm placeholder-zinc-600 focus:outline-none focus:border-accentPurple transition-colors">
+                                </div>
+                            </div>
+
+                            <div class="mb-6">
+                                <label for="project-type" class="block text-xs font-medium text-zinc-400 uppercase tracking-wider mb-2">Project Type</label>
+                                <select id="project-type" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/10 text-white text-sm focus:outline-none focus:border-accentPurple transition-colors">
+                                    <option value="Cinematic Video Editing">Cinematic Video Editing</option>
+                                    <option value="Reels & Short-Form Content">Reels & Short-Form Content</option>
+                                    <option value="YouTube Long-Form Editing">YouTube Long-Form Editing</option>
+                                    <option value="Brand Commercial">Brand Commercial</option>
+                                    <option value="Color Grading & Sound Design">Color Grading & Sound Design</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-8">
+                                <label for="message" class="block text-xs font-medium text-zinc-400 uppercase tracking-wider mb-2">Project Details</label>
+                                <textarea id="message" rows="4" required placeholder="Tell us about your footage, style references, and timeline..." class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/10 text-white text-sm placeholder-zinc-600 focus:outline-none focus:border-accentPurple transition-colors resize-none"></textarea>
+                            </div>
+
+                            <button type="submit" class="btn-primary w-full py-4 rounded-xl bg-accentPurple hover:bg-accentViolet text-white font-semibold text-sm md:text-base transition-all duration-300 shadow-lg shadow-accentPurple/25">
+                                Send Inquiry
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 6. FOOTER -->
+    <footer class="bg-obsidian border-t border-white/5 py-12 px-6 md:px-10">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <!-- Brand -->
+            <div class="flex flex-col items-center md:items-start gap-2">
+                <a href="#home" class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-charcoal border border-white/10 flex items-center justify-center">
+                        <svg width="18" height="18" viewBox="0 0 32 32" fill="none">
+                            <path d="M6 26V6H14.5C18.09 6 20.5 8.15 20.5 11.5C20.5 14.85 18.09 17 14.5 17H10.5" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M16 17L26 26" stroke="#A855F7" stroke-width="2.6" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <span class="font-display font-bold text-base tracking-wider text-white">PR EDITS Studio</span>
+                </a>
+                <p class="text-xs text-zinc-500">Your Vision, Our Editing.</p>
+            </div>
+
+            <!-- Links -->
+            <div class="flex items-center gap-6 text-xs text-zinc-400">
+                <a href="#services" class="hover:text-white transition-colors">Services</a>
+                <a href="#portfolio" class="hover:text-white transition-colors">Portfolio</a>
+                <a href="#about" class="hover:text-white transition-colors">About</a>
+                <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="hover:text-accentViolet transition-colors">Instagram</a>
+            </div>
+
+            <!-- Copyright -->
+            <p class="text-xs text-zinc-600">
+                &copy; 2026 PR EDITS Studio. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Portfolio Preview Modal -->
+    <div id="portfolio-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 modal-backdrop">
+        <div class="relative w-full max-w-2xl rounded-3xl bg-charcoal border border-white/10 overflow-hidden shadow-2xl">
+            <button onclick="closeModal()" aria-label="Close modal" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/60 border border-white/10 text-white flex items-center justify-center hover:bg-accentPurple transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+            <div id="modal-visual" class="aspect-video w-full bg-gradient-to-br from-zinc-900 to-purple-950 flex flex-col items-center justify-center relative">
+                <div class="w-20 h-20 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white mb-3">
+                    <svg class="w-8 h-8 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+                <span class="text-xs uppercase tracking-widest text-zinc-300 font-mono">4K Preview Reel</span>
+            </div>
+            <div class="p-8">
+                <div class="flex items-center justify-between mb-2">
+                    <span id="modal-category" class="text-xs uppercase tracking-widest text-accentViolet font-semibold">Category</span>
+                    <span id="modal-duration" class="text-xs font-mono text-zinc-400">00:00</span>
+                </div>
+                <h3 id="modal-title" class="font-display font-bold text-2xl text-white mb-3">Project Title</h3>
+                <p id="modal-desc" class="text-sm text-zinc-400 leading-relaxed mb-6">Description</p>
+                <div class="flex items-center gap-3">
+                    <a href="#contact" onclick="closeModal()" class="px-6 py-3 rounded-full bg-accentPurple text-white text-sm font-semibold hover:bg-accentViolet transition-colors">
+                        Request Similar Edit
+                    </a>
+                    <button onclick="closeModal()" class="px-6 py-3 rounded-full bg-white/5 border border-white/10 text-zinc-300 text-sm font-medium hover:text-white transition-colors">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-[110] hidden items-center gap-3 px-5 py-4 rounded-2xl bg-charcoal border border-accentPurple/50 shadow-2xl shadow-accentPurple/20 text-white text-sm">
+        <div class="w-6 h-6 rounded-full bg-accentPurple flex items-center justify-center text-white text-xs font-bold">✓</div>
+        <span>Inquiry sent! Our studio will reply within 24 hours.</span>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // IntersectionObserver for Scroll Reveal Animations
+        const observerOptions = {
+            threshold: 0.12,
+            rootMargin: '0px 0px -40px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Portfolio Filtering
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioCards = document.querySelectorAll('.portfolio-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-white', 'text-black', 'active');
+                    b.classList.add('bg-charcoal', 'text-zinc-300', 'border', 'border-white/10');
+                });
+                btn.classList.add('bg-white', 'text-black', 'active');
+                btn.classList.remove('bg-charcoal', 'text-zinc-300', 'border', 'border-white/10');
+
+                const filter = btn.getAttribute('data-filter');
+                portfolioCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Modal Logic
+        const modal = document.getElementById('portfolio-modal');
+        function openModal(title, category, duration, desc, gradientClass) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-category').textContent = category;
+            document.getElementById('modal-duration').textContent = duration;
+            document.getElementById('modal-desc').textContent = desc;
+            const visual = document.getElementById('modal-visual');
+            visual.className = `aspect-video w-full bg-gradient-to-br ${gradientClass} flex flex-col items-center justify-center relative`;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        // Contact Form Submission & Toast
+        const contactForm = document.getElementById('contact-form');
+        const toast = document.getElementById('toast');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            contactForm.reset();
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 4000);
+        });
+    </script>
+</body>
+</html>
